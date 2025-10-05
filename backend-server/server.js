@@ -2,6 +2,7 @@ const express = require('express');
 const http = require('http');
 const socketio = require('socket.io');
 const cors = require('cors');
+const cookieParser = require('cookie-parser');
 require('dotenv').config();
 
 // Import routes
@@ -17,15 +18,28 @@ const { connectMongoDB, initSQLite } = require('./config/database');
 
 const app = express();
 const server = http.createServer(app);
+
+const ALLOWED_ORIGINS = [
+   process.env.CORS_ORIGIN || 'http://localhost:3000',
+   'http://localhost:5173'
+];
 const io = socketio(server, {
-  cors: {
-    origin: process.env.CORS_ORIGIN || "http://localhost:3000",
-    methods: ["GET", "POST"]
-  }
+   cors: {
+     origin: ALLOWED_ORIGINS,
+     methods: ['GET', 'POST'],
+     credentials: true
+   }
 });
 
 // Middleware
-app.use(cors());
+const corsOptions = {
+   origin: ALLOWED_ORIGINS,
+   methods: ['GET','POST','PUT','PATCH','DELETE','OPTIONS'],
+   allowedHeaders: ['Content-Type','Authorization'],
+   credentials: true
+};
+app.use(cors(corsOptions));
+app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

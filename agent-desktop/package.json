@@ -14,20 +14,20 @@
     "eject": "react-scripts eject"
   },
   "dependencies": {
-    "dotenv": "^17.2.2",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-scripts": "5.0.1",
-    "socket.io-client": "^4.7.2",
+    "dotenv": "^17.2.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-scripts": "^5.0.1",
+    "socket.io-client": "^4.8.1",
     "web-vitals": "^5.1.0"
   },
   "devDependencies": {
-    "concurrently": "^8.2.0",
-    "electron": "^25.0.0",
-    "electron-builder": "^24.6.3",
-    "wait-on": "^7.0.1"
+    "concurrently": "^8.2.2",
+    "electron": "^25.9.8",
+    "electron-builder": "^24.13.3",
+    "wait-on": "^7.2.0"
   },
-  "homepage": "./",
+  "homepage": "http://./",
   "browserslist": {
     "production": [
       ">0.2%",
@@ -39,5 +39,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }
